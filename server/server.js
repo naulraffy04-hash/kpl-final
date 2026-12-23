@@ -16,6 +16,7 @@ const MIME = {
 };
 const PROTO = 9;
 const TURN_MS = 20000,
+  AUTO_LIAR_MS = 3000,
   GRACE = 3000,
   DROP_MS = 60000;
 const AWAY_GRACE = 6000,
@@ -207,32 +208,17 @@ const mustLiar = (g, p) =>
 
 const SP_ALL = ["poison", "defier", "silencio", "deadend", "deception", "resurrection"];
 function assignSpecials(g) {
-  const np = g.P.length,
-    total = np === 2 ? 2 : Math.random() < 0.5 ? 2 : 3;
   const forced = (process.env.KPL_FORCE_SP || "").split(",").filter((x) => SP_ALL.includes(x));
-  const pool = forced.length
-    ? forced.slice(0, np === 2 ? 2 : 3)
-    : shuf(SP_ALL.slice()).slice(0, total);
-  g.deReady = pool.includes("deadend");
+  const pool = [...new Set([...forced, ...shuf(SP_ALL.slice())])];
   g.spRound = false;
   g.forceT = null;
   g.P.forEach((p) => {
-    p.sp = null;
-    p.spGot = false;
     p.sil = 0;
     p.dgI = -1;
     p.pzI = -1;
     p.nlo = null;
   });
-  const ps = shuf(g.P.slice());
-  pool
-    .filter((t) => t !== "deadend")
-    .forEach((t, i) => {
-      if (ps[i]) {
-        ps[i].sp = t;
-        ps[i].spGot = true;
-      }
-    });
+  shuf(g.P.slice()).forEach((p, i) => (p.sp = pool[i]));
 }
 
 function dropIdx(p, idxs) {
@@ -301,15 +287,16 @@ function dealHands(g) {
   const al = alive(g),
     t = g.forceT && IDOLS.includes(g.forceT) ? g.forceT : pick(IDOLS),
     others = IDOLS.filter((k) => k !== t),
-    size = Math.max(50, al.length * 8),
-    deck = [];
-  for (let i = 0; i < 25; i++) deck.push(t);
-  for (let i = 0; i < size - 25; i++) deck.push(others[i % others.length]);
-  shuf(deck);
+    half = al.length >= 6 ? 30 : 25,
+    hit = new Array(half).fill(t),
+    miss = shuf(Array.from({ length: half }, (_, i) => others[i % others.length]));
   g.forceT = null;
   g.target = t;
   g.P.forEach((p) => (p.hand = []));
-  al.forEach((p) => (p.hand = deck.splice(0, 8)));
+  al.forEach((p) => {
+    const k = 3 + Math.floor(Math.random() * 3);
+    p.hand = shuf(hit.splice(0, k).concat(miss.splice(0, 8 - k)));
+  });
 }
 function autoAct(g, p) {
   if (canLiar(g, p) && (mustLiar(g, p) || g.last.p.hand.length === 0)) return { type: "liar" };
@@ -371,7 +358,7 @@ function useSp(r, g, p, m) {
     g.spRound ||
     p.dead ||
     p.leaving ||
-    !["poison", "silencio", "deception", "resurrection"].includes(p.sp)
+    !["poison", "silencio", "deadend", "deception", "resurrection"].includes(p.sp)
   )
     return;
   const t = p.sp,
@@ -400,7 +387,14 @@ function useSp(r, g, p, m) {
     to = m.to;
   } else if (t === "silencio") {
     if (hand.length < 4) return;
-    p.sil = 2;
+    p.sil = 1;
+  } else if (t === "deadend") {
+    const v = g.P[m.to];
+    if (!v || v === p || v.dead || v.leaving || v.wires.length <= 1) return;
+    const safe = v.wires.map((w, i) => (w === "S" ? i : -1)).filter((i) => i >= 0);
+    if (!safe.length) return;
+    v.wires.splice(pick(safe), 1);
+    to = m.to;
   } else if (t === "deception") {
     if (p.dgI >= 0 || !isBad(m.card) || p.pzI === m.card) return;
     p.dgI = m.card;
@@ -420,7 +414,6 @@ function useSp(r, g, p, m) {
       v.leaving = false;
       v.wires = ["L"];
       v.sp = null;
-      v.spGot = true;
       v.sil = 0;
       v.pzI = -1;
       v.dgI = -1;
@@ -455,7 +448,9 @@ const counts = (g) => {
     nw: g.P.map((p) => p.wires.length),
     nd: g.P.map((p) => !!p.dead),
     ns: g.P.map((p) => !!p.sp),
-    sl: g.P.map((p) => p.sil > 0 && p.hand.length >= 4),
+    sl: g.P.map(
+      (p) => (p.sil > 0 && p.hand.length >= 4) || !!(g.last && g.last.p === p && protectedLast(g)),
+    ),
   };
 };
 const seatsInfo = (g) => g.P.map((p) => ({ name: p.name, kind: p.kind }));
@@ -579,24 +574,6 @@ async function newRound(r, g, starter) {
     },
     70000,
   );
-
-  if (g.deReady && g.round >= 3 && !g.abort && Math.random() < (+process.env.KPL_DE_P || 0.45)) {
-    const cand = alive(g).filter((p) => !p.spGot && !p.leaving);
-    if (cand.length && alive(g).length > 1) {
-      const v = pick(cand);
-      g.deReady = false;
-      v.spGot = true;
-      await step(r, { t: "deadend", seat: seatOf(g, v) }, 20000);
-      v.dead = true;
-      v.hand = [];
-      v.sp = null;
-      v.wires = [];
-      if (g.P[g.T] === v) {
-        const nx = nextAlive(g, v);
-        if (nx) g.T = seatOf(g, nx);
-      }
-    }
-  }
 }
 function waitCut(r, p) {
   return new Promise((res) => {
@@ -640,11 +617,13 @@ function getAction(r, g, p) {
   return new Promise((res) => {
     let done = false,
       t1,
-      ta;
+      ta,
+      tl;
     const fin = (a) => {
       if (done) return;
       done = true;
       clearTimeout(t1);
+      clearTimeout(tl);
       clearTimeout(ta);
       r.pending = null;
       res(p.dead || g.abort ? { type: "skip" } : a);
@@ -677,6 +656,8 @@ function getAction(r, g, p) {
       if (p.h.away) r.pending.away();
     } else r.pending.go();
     all(r, { t: "turn", seat: seatOf(g, p), ms: TURN_MS, dl });
+    if (!done && mustLiar(g, p))
+      tl = setTimeout(() => mustLiar(g, p) && fin({ type: "liar" }), AUTO_LIAR_MS);
   });
 }
 async function loop(r, g) {

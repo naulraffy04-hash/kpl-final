@@ -20,19 +20,17 @@
   };
   var DESC = {
     poison:
-      "Give 1 bad card (a card that does not match the Target Idol) to an opponent. They must include it in their next play. This cannot be used on your last card.",
+      "Give 1 non-Target card to an opponent, who must include it in their next play. Can't be used on your last card.",
     defier:
-      "Activates automatically when a penalty is about to drop you from 1/5 to 0/5 wires. You survive with 1/5 wires and choose the new Target Idol.",
+      "Activates automatically: survive an explosion with 1 wire and choose the new Target.",
     silencio:
-      'No one can call "LIAR!" on you for your next 2 turns. You need at least 4 cards to use it, and the effect ends early if you have 3 or fewer cards left.',
-    deadend:
-      "The player who draws this card explodes instantly, even with all 5 wires. Death Defier cannot stop it.",
-    deception:
-      'Secretly disguise 1 card that is not the Target Idol. If it is revealed, everyone sees it as the Target Idol, and the player who called "LIAR!" takes the penalty.',
+      'No one can call "LIAR!" on your next play. Requires 4+ cards, and you lose the protection if your play leaves you with 3 or fewer.',
+    deadend: "Remove 1 safe wire from an opponent. Can't target a player with only 1 wire left.",
+    deception: "1 disguised non-Target card appears as the Target when revealed.",
     resurrection:
-      'Bring back 1 eliminated player with 1/5 wires and the same number of cards as you. They cannot call "LIAR!" on you for 1 round. In a 2-player game, you gain 1 wire instead (maximum of 5).',
+      'Bring back 1 eliminated player with 1 wire and the same number of cards as you. They can\'t call "LIAR!" on you for 1 round. In a 2-player game, gain 1 wire instead (max 5).',
   };
-  var AUTO = { defier: 1, deadend: 1 };
+  var AUTO = { defier: 1 };
   var seatOf = function (i) {
     return (i + O.you) % O.seats.length;
   };
@@ -214,7 +212,7 @@
         why = "";
       if (AUTO[t]) {
         ok = false;
-        why = t === "defier" ? "This card activates automatically." : "";
+        why = "This card activates automatically.";
       } else if (!G.myTurn) why = "Use it on your turn, before playing your cards.";
       else if (SP.used) why = "A special card was already used this round.";
       var alive = [];
@@ -293,6 +291,30 @@
           if (hand.length < 4) {
             ok = false;
             why = "You need at least 4 cards.";
+          }
+        } else if (t === "deadend") {
+          var aim = alive.filter(function (i) {
+            return G.P[i].wires.length > 1;
+          });
+          if (!aim.length) {
+            ok = false;
+            why = "Every opponent has only 1 wire left.";
+          } else {
+            var l5 = document.createElement("small");
+            l5.textContent = "Choose an opponent";
+            body.appendChild(l5);
+            body.appendChild(
+              nameList(
+                aim,
+                function (i) {
+                  st.to = i;
+                  draw();
+                },
+                st.to,
+              ),
+            );
+            ok = st.to >= 0;
+            if (!ok) why = "Pick an opponent.";
           }
         } else if (t === "resurrection") {
           if (O.seats.length === 2) {
@@ -482,16 +504,16 @@
           sel.clear();
         }
         redraw();
-        if (ev.wires && (who.isMe || ev.k === "resurrection")) {
-          if (who.isMe) me.wires = ev.wires.slice();
-        }
+        if (ev.wires) me.wires = ev.wires.slice();
       }
       if (who.isMe) SP.mine = null;
       var sub = "",
         title = NAME[ev.k];
       if (ev.k === "poison")
         sub = name + " gave a poison card to " + pname(G.P[locOf(ev.to)]) + "!";
-      else if (ev.k === "silencio") sub = name + " can't be called LIAR for 2 turns";
+      else if (ev.k === "silencio") sub = name + " can't be called LIAR on their next play";
+      else if (ev.k === "deadend")
+        sub = name + " removed a safe wire from " + pname(G.P[locOf(ev.to)]) + "!";
       else if (ev.k === "resurrection")
         sub =
           O.seats.length === 2
@@ -537,36 +559,6 @@
         emote(who, "😎");
       } catch (_) {}
       await wt(2.4);
-      return;
-    }
-    if (ev.t === "deadend") {
-      who = G.P[locOf(ev.seat)];
-      name = pname(who);
-      showPop("deadend", "Dead End!", name + " drew the Dead End card...");
-      say("Dead End! " + name + " drew the Dead End card...");
-      await wt(2.0);
-      say("BOOM! " + name + " blew up!");
-      if (who.isMe) {
-        me.grp.visible = true;
-        me.el.style.display = "";
-        $("tags").style.opacity = 1;
-        boom(me);
-        me.dead = true;
-        SP.mine = null;
-        orbit();
-      } else {
-        boom(who);
-        who.dead = true;
-      }
-      try {
-        updAll();
-      } catch (_) {}
-      await wt(2.2);
-      if (!who.isMe) {
-        var bx = box(who);
-        if (bx) bx.classList.remove("hasSp", "hasSil");
-      }
-      refreshBtn();
       return;
     }
   }
