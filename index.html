@@ -1,0 +1,106 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" sizes="32x32" href="images1/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="images1/favicon-64.png">
+<link rel="apple-touch-icon" href="images1/apple-touch-icon.png">
+<meta name="screen-orientation" content="landscape"><meta name="x5-orientation" content="landscape"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#7d6a76">
+<script src="js/pwa-manifest.js"></script>
+<title>K-Pop Liar's Card: 3D Table View Demo</title>
+<meta name="claude:search" content="A real 3D table view of a K-pop liar's card game for up to 6 players: a round white and light pink lacquer table with a glowing LED strip reading K-POP LIARS PARTY, set on a tiled floor with a soft sofa and decorated walls. Chibi cat idols sit around the table facing it in a neon K-pop club room, with your hand of cards fanned out at the bottom. Built with Three.js, with a 3D bomb in front of each player, a target card, a turn timer, and a selectable player count.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Comfortaa:wght@700&family=Gowun+Dodum&display=swap">
+<link rel="stylesheet" href="css/01-base-hud.css">
+<link rel="stylesheet" href="css/02-cozy-theme.css">
+<link rel="stylesheet" href="css/03-loading-screen.css">
+<link rel="stylesheet" href="css/04-main-menu.css">
+<link rel="stylesheet" href="css/05-fonts-menu-buttons.css">
+<link rel="stylesheet" href="css/06-unified-overrides.css">
+<link rel="stylesheet" href="css/07-menu-glitch-fix.css">
+<link rel="stylesheet" href="css/08-menu-static-art.css">
+<link rel="stylesheet" href="css/09-how-to-play-fix.css">
+<link rel="stylesheet" href="css/10-menu-backdrop.css">
+<link rel="stylesheet" href="css/11-startup-clean.css">
+<link rel="stylesheet" href="css/12-lobby-layout.css">
+<link rel="stylesheet" href="css/13-chat.css">
+<link rel="stylesheet" href="css/14-special.css">
+<link rel="stylesheet" href="css/15-emotes.css">
+<link rel="stylesheet" href="css/16-settings.css">
+<link rel="stylesheet" href="css/17-menu-wide.css">
+<link rel="stylesheet" href="css/18-glass.css">
+<link rel="stylesheet" href="css/19-glass-game.css">
+<link rel="stylesheet" href="css/20-music-player.css">
+<link rel="stylesheet" href="css/21-glass-how.css">
+<link rel="stylesheet" href="css/22-mobile-perf.css">
+<link rel="stylesheet" href="css/23-code-row.css">
+</head>
+<body>
+<div id="loader" role="status" aria-label="Loading">
+  <img class="dl-bg" src="images1/loading/bg.jpg" alt="" draggable="false">
+  <div class="dl-stage">
+      <img class="dl-letter" src="images1/loading/letter-d.webp" alt="" draggable="false" style="--x:13.56%;--y:38.52%;--w:11.81%;--k:3.07;--i:0">
+      <img class="dl-letter" src="images1/loading/letter-a.webp" alt="" draggable="false" style="--x:24.26%;--y:38.60%;--w:14.07%;--k:3.07;--i:1">
+      <img class="dl-letter" src="images1/loading/letter-l.webp" alt="" draggable="false" style="--x:38.06%;--y:38.44%;--w:10.23%;--k:3.05;--i:2">
+      <img class="dl-letter" src="images1/loading/letter-n.webp" alt="" draggable="false" style="--x:48.47%;--y:38.52%;--w:12.50%;--k:3.04;--i:3">
+      <img class="dl-letter" src="images1/loading/letter-i.webp" alt="" draggable="false" style="--x:60.97%;--y:38.44%;--w:5.56%;--k:3.05;--i:4">
+      <img class="dl-letter" src="images1/loading/letter-m.webp" alt="" draggable="false" style="--x:66.25%;--y:38.52%;--w:18.70%;--k:3.06;--i:5">
+      <span class="dl-star" style="--x:20.05%;--y:27.82%;--w:10.51%;--j:0"><img src="images1/loading/star_green.webp" alt="" draggable="false"></span>
+      <span class="dl-star" style="--x:77.87%;--y:25.19%;--w:10.46%;--j:1"><img src="images1/loading/star_cyan.webp" alt="" draggable="false"></span>
+      <span class="dl-star" style="--x:57.73%;--y:44.53%;--w:7.41%;--j:2"><img src="images1/loading/star_purple.webp" alt="" draggable="false"></span>
+      <span class="dl-star" style="--x:32.78%;--y:57.04%;--w:10.46%;--j:3"><img src="images1/loading/star_pink.webp" alt="" draggable="false"></span>
+  </div>
+  <div class="dl-spin" aria-hidden="true">
+    <svg viewBox="0 0 100 100"><g stroke="#2a1a23" stroke-width="7" stroke-linecap="round"><line x1="50" y1="9" x2="50" y2="23" transform="rotate(0 50 50)" style="opacity:1"/><line x1="50" y1="9" x2="50" y2="23" transform="rotate(36 50 50)" style="opacity:0.92"/><line x1="50" y1="9" x2="50" y2="23" transform="rotate(72 50 50)" style="opacity:0.8"/><line x1="50" y1="9" x2="50" y2="23" transform="rotate(108 50 50)" style="opacity:0.68"/><line x1="50" y1="9" x2="50" y2="23" transform="rotate(144 50 50)" style="opacity:0.56"/><line x1="50" y1="9" x2="50" y2="23" transform="rotate(180 50 50)" style="opacity:0.46"/><line x1="50" y1="9" x2="50" y2="23" transform="rotate(216 50 50)" style="opacity:0.38"/><line x1="50" y1="9" x2="50" y2="23" transform="rotate(252 50 50)" style="opacity:0.3"/><line x1="50" y1="9" x2="50" y2="23" transform="rotate(288 50 50)" style="opacity:0.24"/><line x1="50" y1="9" x2="50" y2="23" transform="rotate(324 50 50)" style="opacity:0.18"/></g></svg>
+    <b id="ldPct">0</b>
+  </div>
+  <p class="dl-copy">&copy; 2026 DLMCO</p>
+  <div class="dl-err">
+    <p id="ldErrTxt">Oops! The game could not load.</p>
+    <button id="ldRetry" type="button">Try again</button>
+  </div>
+</div>
+<script src="js/loader.js"></script>
+<script src="js/menu-gate.js"></script>
+<div id="room">
+  <canvas id="gl"></canvas>
+  <div id="net" role="status" aria-live="polite"></div>
+  <div id="tags"></div><div id="flash"></div><div id="vig"></div><div id="vig2"></div><div id="liarFx"><span>LIAR!</span><em id="liarWho"></em></div><canvas id="cf"></canvas>
+  <button class="hud" id="snd">ðŸ”Š</button>
+  <div class="hud" id="theme"><b>Target</b><span class="tcard"></span></div>
+  <div class="hud" id="stat">ðŸƒ 8 Â· ðŸ”Œ 5</div>
+  <div class="hud" id="timer" data-low="false">29s</div>
+  <div id="msg">Pick a card, then Play</div>
+  <div id="handWrap"><div id="handScroll"><div id="hand"></div></div></div>
+  <div id="bar"><button id="playBtn" disabled>Play</button><button id="liarBtn">LIAR!</button><button id="peekBtn" type="button" aria-pressed="false"><span>Show</span></button></div>
+  <div id="wirePick"><div id="wireTitle"></div><div id="wireBtns"></div></div>
+  <button class="hud" id="pauseBtn" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.6" fill="currentColor"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.6" fill="currentColor"/></svg></button>
+  <div id="yourTurn"><span>YOUR TURN</span></div>
+  <div class="hud" id="lastPlay"></div>
+  <div class="hud" id="claims" role="log" aria-live="polite" aria-label="Claims this round"></div>
+  <div class="hud" id="roundChip"></div>
+  <div class="hud" id="myEmo"></div>
+  <button class="hud" id="emoBtn" aria-label="Emotes"></button>
+  <div class="hud" id="emoRow"></div>
+  <div class="ov" id="howUI"><div id="hwWrap"><div id="hwBox"><div id="hwSheet"></div><div id="hwSlides" lang="en"></div><button class="hwArr" id="hwPrev" aria-label="Previous"></button><button class="hwArr" id="hwNext" aria-label="Next"></button><div id="hwDots"></div><button id="hwX" aria-label="Close"></button><button id="hwOk" aria-label="Got it"></button></div></div></div>
+  <div id="specBar"><span class="chip">Spectating Â· drag to look around</span><button id="specLeave">Leave</button></div>
+  <div class="ov" id="pauseUI"><div class="box"><h2>Paused</h2><p>Take a breather</p><div class="nrow"><span>Your name</span><input id="pName" maxlength="12" placeholder="You" autocomplete="off"></div><div class="prow" id="pRow"><span>Players</span><button data-n="2">2</button><button data-n="3">3</button><button data-n="4">4</button><button data-n="5">5</button><button data-n="6">6</button></div><div class="btns"><button class="go" id="pResume">Resume</button><div class="two"><button class="soft" id="pSnd">Sound: On</button><button class="soft" id="pHow">How to play</button></div><button class="soft" id="pSet">Settings</button><button class="alt" id="pLeave">Leave game</button></div></div></div>
+  <div class="ov" id="resultUI"><div class="box resultBox"><button class="rClose" id="rClose" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button><span id="rTag"></span><h2 id="rTitle"></h2><p id="rSub"></p><div id="rStats"><span><small>Rounds</small><b id="rRounds"></b></span><span><small>Record</small><b id="rRec"></b></span><span><small id="rStreakLbl">Streak</small><b id="rStreak"></b></span></div><div class="btns"><button class="go" id="rAgain">Play Again</button><button class="soft" id="rMenu">Menu</button></div></div></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+</div>
+<script src="js/rotation-fullscreen.js"></script>
+<script src="js/icons-emotes.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/chars-extra.js"></script>
+<script src="js/game.js"></script>
+<script src="js/main-menu.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/bgm.js"></script>
+<script src="js/music-player.js"></script>
+<script src="js/server-config.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/online.js"></script>
+<script src="js/special.js"></script>
+</body>
+</html>
