@@ -10,6 +10,5 @@
   display: block;
   max-width: none;
   -webkit-user-drag: none;
-  animation: none !important;
   transition: none !important;
 }

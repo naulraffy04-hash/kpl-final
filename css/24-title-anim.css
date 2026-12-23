@@ -1,0 +1,86 @@
+/* Main menu: title pop + sway + shine, cards deal + float, stars breathe */
+#mainMenu .ttl {
+  position: absolute;
+}
+#mainMenu .ttl .w,
+#mainMenu .ttl .w img,
+#mainMenu .ttl .shine {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+#mainMenu .ttl .shine {
+  overflow: hidden;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+#mainMenu .ttl .shine i {
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  width: 22%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+  transform: translateX(-200%) skewX(-20deg);
+}
+#mainMenu.go .ttl {
+  animation:
+    ttlPop 0.9s cubic-bezier(0.2, 1.6, 0.4, 1) both,
+    ttlSway 4s ease-in-out 1s infinite;
+}
+#mainMenu.go .ttl .shine i {
+  animation: ttlShine 5s ease-in-out 1s infinite;
+}
+#mainMenu.go .ttl .w2 .shine i {
+  animation-delay: 1.18s;
+}
+#mainMenu.go .ttl .w3 .shine i {
+  animation-delay: 1.36s;
+}
+#mainMenu.go .mmS .kt-card {
+  animation:
+    cardDeal 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) var(--in) both,
+    cardBob 2.4s ease-in-out var(--bob) infinite;
+}
+#mainMenu .kt-card[data-n="0"] { --in: 1s; --bob: 2.2s; }
+#mainMenu .kt-card[data-n="1"] { --in: 1.15s; --bob: 2.4s; }
+#mainMenu .kt-card[data-n="2"] { --in: 1.3s; --bob: 2.6s; }
+#mainMenu .kt-card[data-n="3"] { --in: 1.45s; --bob: 2.8s; }
+#mainMenu.go .mmS .kt-star {
+  animation:
+    starIn 1s ease-out 0.8s both,
+    starBreathe 3s ease-in-out 1.8s infinite;
+}
+#mainMenu.go .mmS .kt-star.s2 {
+  animation-delay: 1s, 3.3s;
+}
+@keyframes ttlPop {
+  from { opacity: 0; transform: scale(0.3) rotate(-12deg); }
+}
+@keyframes ttlSway {
+  25% { transform: rotate(-2deg) scale(1.02); }
+  75% { transform: rotate(2deg) scale(1.02); }
+}
+@keyframes ttlShine {
+  0% { transform: translateX(-200%) skewX(-20deg); }
+  30%, 100% { transform: translateX(600%) skewX(-20deg); }
+}
+@keyframes cardDeal {
+  from { opacity: 0; transform: translateY(-160%) rotate(-40deg); }
+}
+@keyframes cardBob {
+  50% { transform: translateY(-6%); }
+}
+@keyframes starIn {
+  from { opacity: 0; transform: scale(0) rotate(-220deg); }
+}
+@keyframes starBreathe {
+  50% { transform: scale(1.15) rotate(18deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #mainMenu .ttl .shine {
+    display: none;
+  }
+}
