@@ -1,0 +1,101 @@
+#mainMenu #sHost .code,
+#mainMenu #sJoin #boxes {
+  position: absolute;
+  left: 652px;
+  top: 348px;
+  width: 648px;
+  height: 76px;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  font-size: 0;
+}
+#mainMenu #sHost .code .clb,
+#mainMenu #sJoin #boxes > span {
+  font-size: 26px;
+  line-height: 1;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #b3446f;
+  text-shadow: 0 2px 0 #fff;
+}
+#mainMenu #sHost .code #hCode,
+#mainMenu #sJoin #boxes .tiles {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#mainMenu #sHost .code #hCode i,
+#mainMenu #sJoin #boxes b {
+  display: block;
+  width: 56px;
+  height: 68px;
+  box-sizing: border-box;
+  padding: 0;
+  border-radius: 16px;
+  border: 3px solid #fff;
+  font:
+    normal 44px/62px "KPL",
+    "Bagel Fat One",
+    system-ui,
+    sans-serif;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(180deg, #8ee7d3, #3aa896);
+  box-shadow:
+    0 5px 0 #25796c,
+    inset 0 2px 0 rgba(255, 255, 255, 0.55);
+  text-shadow: 0 2px 0 rgba(0, 60, 50, 0.18);
+}
+#mainMenu #sJoin #boxes b:empty {
+  background: rgba(255, 255, 255, 0.78);
+  border-color: #fff;
+  box-shadow:
+    0 5px 0 rgba(37, 121, 108, 0.28),
+    inset 0 2px 6px rgba(37, 121, 108, 0.14);
+}
+#jCode:focus + #boxes b.at {
+  background: #fff;
+  border-color: #ff7fae;
+  box-shadow:
+    0 5px 0 rgba(37, 121, 108, 0.28),
+    0 0 0 5px rgba(255, 127, 174, 0.5);
+}
+#bar #peekBtn {
+  display: none;
+}
+#bar.waiting #peekBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(160deg, #ffd1ec, #c9b6ff 55%, #a8ecff);
+  color: #3b1f55;
+  border: 2px solid #fff;
+  box-shadow: 0 0 16px #ff7ac599;
+}
+#bar.waiting #playBtn,
+#bar.waiting #liarBtn {
+  display: none;
+}
+#handWrap.viewonly .card {
+  cursor: default;
+}
+#handWrap.facedown {
+  visibility: hidden;
+  pointer-events: none;
+}
+#handWrap.facedown * {
+  visibility: hidden !important;
+}

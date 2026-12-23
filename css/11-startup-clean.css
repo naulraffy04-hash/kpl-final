@@ -1,0 +1,58 @@
+#theme,
+#stat,
+#timer,
+#roundChip,
+#lastPlay,
+#emoBtn,
+#emoRow,
+#myEmo,
+#tags {
+  transition:
+    opacity 0.35s ease,
+    visibility 0s linear 0s;
+}
+#room.intro #theme,
+#room.intro #stat,
+#room.intro #timer,
+#room.intro #roundChip,
+#room.intro #lastPlay,
+#room.intro #emoBtn,
+#room.intro #emoRow,
+#room.intro #myEmo,
+#room.intro #tags,
+#room.intro #yourTurn,
+#room.intro #handWrap,
+#room.intro #bar,
+#room.intro #wirePick {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition: none !important;
+}
+#mainMenu .bgd {
+  will-change: transform;
+  backface-visibility: hidden;
+}
+#mainMenu .bgi {
+  will-change: auto;
+}
+#mainMenu section.on {
+  animation-duration: 0.22s;
+}
+html,
+body {
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  overscroll-behavior: none;
+}
+input,
+textarea {
+  -webkit-user-select: text;
+  user-select: text;
+}
+#mainMenu #cd {
+  z-index: 20;
+  background: radial-gradient(circle at 50% 45%, #ffc2dc 0%, #ff8fbd 70%, #ff74ab 100%);
+}

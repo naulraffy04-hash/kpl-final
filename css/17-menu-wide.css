@@ -1,0 +1,14 @@
+#mainMenu :is(#mmPlay, #mmHow, #mmQuit),
+#mainMenu :is(#hc, #hj, #hb, #jc, #jj, #jb) {
+  left: calc(60px - var(--ex, 0px) * 0.7) !important;
+}
+#mainMenu .hd.mm {
+  left: calc(190px - var(--ex, 0px) * 0.7);
+}
+#mainMenu :is(#sHost, #sJoin) {
+  transform: scale(0.84);
+  transform-origin: 50% 50%;
+}
+#mainMenu :is(#hc, #hj, #hb, #jc, #jj, #jb) {
+  left: calc(-111px - var(--ex, 0px) * 0.833) !important;
+}
