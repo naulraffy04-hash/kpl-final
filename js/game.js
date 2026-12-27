@@ -370,24 +370,6 @@ wpSide.repeat.set(3.18, 1.78);
     4,
     0.95,
   ).rotation.y = ry;
-  add(
-    new THREE.Mesh(
-      new THREE.BoxGeometry(0.16, 0.42, 14.3),
-      new THREE.MeshBasicMaterial({ color: 0x8a4e6e, fog: false }),
-    ),
-    x * 0.989,
-    0.21,
-    0.95,
-  );
-  add(
-    new THREE.Mesh(
-      new THREE.BoxGeometry(0.2, 0.07, 14.3),
-      new THREE.MeshBasicMaterial({ color: 0xa8a8a8, fog: false }),
-    ),
-    x * 0.986,
-    0.44,
-    0.95,
-  );
 });
 const wpFront = wpTex.clone();
 wpFront.needsUpdate = true;
@@ -401,24 +383,6 @@ add(
   4,
   8.1,
 ).rotation.y = Math.PI;
-add(
-  new THREE.Mesh(
-    new THREE.BoxGeometry(15, 0.42, 0.16),
-    new THREE.MeshBasicMaterial({ color: 0x8a4e6e, fog: false }),
-  ),
-  0,
-  0.21,
-  8.02,
-);
-add(
-  new THREE.Mesh(
-    new THREE.BoxGeometry(15, 0.07, 0.2),
-    new THREE.MeshBasicMaterial({ color: 0xa8a8a8, fog: false }),
-  ),
-  0,
-  0.44,
-  8.01,
-);
 
 (() => {
   const t = new THREE.TextureLoader().load("images3/ceiling.jpg", () => {
@@ -437,32 +401,6 @@ add(
     0.95,
   ).rotation.x = Math.PI / 2;
 })();
-[
-  [0, -6.15, 15, 0.3, 0.16],
-  [0, 8.05, 15, 0.3, 0.16],
-].forEach(([x, z, w, h, d]) =>
-  add(
-    new THREE.Mesh(
-      new THREE.BoxGeometry(w, h, d),
-      new THREE.MeshBasicMaterial({ color: 0xa8a8a8, fog: false }),
-    ),
-    x,
-    7.85,
-    z,
-  ),
-);
-[-7.45, 7.45].forEach((x) =>
-  add(
-    new THREE.Mesh(
-      new THREE.BoxGeometry(0.16, 0.3, 14.3),
-      new THREE.MeshBasicMaterial({ color: 0xa8a8a8, fog: false }),
-    ),
-    x,
-    7.85,
-    0.95,
-  ),
-);
-
 const envTex = (() => {
   const c = document.createElement("canvas");
   c.width = 512;
@@ -787,24 +725,6 @@ add(
   0,
 ).rotation.x = -Math.PI / 2;
 
-add(
-  new THREE.Mesh(
-    new THREE.BoxGeometry(15, 0.42, 0.16),
-    new THREE.MeshBasicMaterial({ color: 0x8a4e6e, fog: false }),
-  ),
-  0,
-  0.21,
-  WZ + 0.08,
-);
-add(
-  new THREE.Mesh(
-    new THREE.BoxGeometry(15, 0.07, 0.2),
-    new THREE.MeshBasicMaterial({ color: 0xa8a8a8, fog: false }),
-  ),
-  0,
-  0.44,
-  WZ + 0.09,
-);
 
 (() => {
   const L = new THREE.TextureLoader(),
